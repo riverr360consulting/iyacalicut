@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Indian Youth Association - Calicut</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{--navy:#1B2C6B;--navy2:#0E1A44;--gold:#C8961E;--gold2:#E8B830;--bg:#F2F3F5;--bg2:#E6E8EC;--grey:#6B6B7A;--bdr:#D0D3DC}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Source Sans 3',sans-serif;background:var(--bg);color:var(--navy)}
+nav{position:fixed;top:0;width:100%;z-index:999;background:var(--navy2);display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:70px;box-shadow:0 2px 20px rgba(0,0,0,.4)}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{background:white;border-radius:5px;padding:6px 10px;text-align:center;min-width:76px}
+.logo-iya{font-family:'Playfair Display',serif;font-weight:800;font-size:1rem;color:var(--navy)}
+.logo-bar{background:var(--navy);border-radius:2px;margin-top:3px;padding:2px 4px}
+.logo-yr{font-size:.42rem;color:var(--gold2);font-weight:700;letter-spacing:1px}
+.brand-name{color:white;font-family:'Playfair Display',serif;font-size:1rem;font-weight:700}
+.brand-sub{color:var(--gold2);font-size:.6rem;letter-spacing:2px;text-transform:uppercase}
+.links{display:flex;gap:2px}
+.links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.75rem;text-transform:uppercase;font-weight:600;padding:7px 10px;border-radius:4px;cursor:pointer;transition:all .2s}
+.links a:hover,.links a.active{color:var(--gold2);background:rgba(200,150,30,.15)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.burger span{width:24px;height:2px;background:white;border-radius:2px}
+.page{display:none;min-height:100vh;padding-top:70px}.page.active{display:block}
+
+/* HERO */
+.hero{min-height:calc(100vh - 70px);background:linear-gradient(150deg,#0E1A44,#1B2C6B,#1E3A8A);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 20% 50%,rgba(200,150,30,.12),transparent)}
+.dots{position:absolute;inset:0;opacity:.05;background-image:radial-gradient(circle,var(--gold2) 1px,transparent 1px);background-size:30px 30px}
+.hero-inner{position:relative;text-align:center;padding:40px 20px;max-width:820px;width:100%}
+.hero-logobox{display:inline-flex;flex-direction:column;align-items:center;background:white;border-radius:10px;padding:14px 26px;margin-bottom:24px;box-shadow:0 8px 40px rgba(0,0,0,.3)}
+.hlb-row{display:flex;align-items:center;gap:14px}
+.hlb-circle{width:64px;height:64px;border-radius:50%;border:2px solid var(--navy);display:flex;align-items:center;justify-content:center;font-size:2rem;background:#f8f8f8}
+.hlb-cel{font-family:'Playfair Display',serif;font-weight:700;color:var(--navy);font-size:.9rem;line-height:1.3}
+.hlb-50{font-family:'Playfair Display',serif;font-weight:800;color:var(--gold);font-size:2rem;line-height:1}
+.hlb-yr{font-family:'Playfair Display',serif;font-weight:700;color:var(--navy);font-size:.9rem}
+.hlb-bar{background:var(--navy);padding:5px 0;border-radius:3px;margin-top:8px;width:100%;text-align:center}
+.hlb-bar span{color:white;font-weight:700;letter-spacing:3px;font-size:.78rem}
+.badge{display:inline-block;background:rgba(200,150,30,.18);border:1px solid rgba(200,150,30,.4);color:var(--gold2);font-size:.68rem;letter-spacing:3px;text-transform:uppercase;padding:5px 16px;border-radius:30px;margin-bottom:16px;font-weight:700}
+.hero-inner h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.8rem);font-weight:800;color:white;line-height:1.12;margin-bottom:10px}
+.hero-inner h1 em{color:var(--gold2);font-style:normal}
+.hero-sub{font-size:.78rem;color:rgba(255,255,255,.5);letter-spacing:3px;text-transform:uppercase;margin-bottom:8px}
+.hero-tag{font-size:.98rem;color:rgba(255,255,255,.75);margin-bottom:28px;font-style:italic;font-family:'Playfair Display',serif}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;margin:0 auto 32px;border:1px solid rgba(255,255,255,.1);border-radius:8px;overflow:hidden;background:rgba(255,255,255,.05);max-width:540px}
+.stat{flex:1;min-width:110px;text-align:center;padding:16px;border-right:1px solid rgba(255,255,255,.08)}
+.stat:last-child{border-right:none}
+.sn{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:800;color:var(--gold2);line-height:1}
+.sl{font-size:.6rem;color:rgba(255,255,255,.5);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.bp{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy2);border:none;padding:12px 32px;border-radius:5px;font-size:.76rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;cursor:pointer;transition:all .25s;font-family:'Source Sans 3',sans-serif}
+.bp:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,150,30,.5)}
+.bo{background:transparent;color:white;border:2px solid rgba(255,255,255,.3);padding:12px 32px;border-radius:5px;font-size:.76rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;cursor:pointer;font-family:'Source Sans 3',sans-serif;transition:all .25s}
+.bo:hover{border-color:var(--gold2);color:var(--gold2)}
+
+/* SECTIONS */
+.sec{padding:68px 7%}
+.s-grey{background:var(--bg2)}.s-white{background:#fff}.s-navy{background:var(--navy2)}
+.lbl{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+.lbl-lt{color:rgba(200,150,30,.85)}
+.ttl{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,3vw,2.3rem);font-weight:700;color:var(--navy)}
+.ttl em{color:var(--gold);font-style:normal}.ttl-lt{color:white}
+.div{width:48px;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:2px;margin-top:12px}
+.ctr{text-align:center}.ctr .div{margin:12px auto 0}
+
+/* WELCOME */
+.wg{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center}
+.wg p{color:rgba(255,255,255,.68);line-height:1.85;margin-top:14px;font-size:.93rem}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.pill{background:rgba(255,255,255,.06);border:1px solid rgba(200,150,30,.2);border-radius:8px;padding:15px;display:flex;align-items:flex-start;gap:10px}
+.pi{font-size:1.5rem;line-height:1}
+.ph{color:var(--gold2);font-size:.76rem;font-weight:700;text-transform:uppercase;margin-bottom:2px}
+.pb{color:rgba(255,255,255,.5);font-size:.74rem;line-height:1.5}
+
+/* CARDS */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 14px rgba(27,44,107,.08);transition:all .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(27,44,107,.14)}
+.cbar{height:4px;background:linear-gradient(90deg,var(--navy),var(--gold))}
+.cbody{padding:22px}
+.cico{font-size:1.9rem;margin-bottom:10px}
+.card h3{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--navy);margin-bottom:6px}
+.card p{color:var(--grey);font-size:.85rem;line-height:1.7}
+
+/* PAGE HEADER */
+.ph-sec{background:linear-gradient(135deg,#0E1A44,#1B2C6B);padding:60px 7% 48px;position:relative;overflow:hidden}
+.ph-sec::after{content:'';position:absolute;right:-20px;top:-20px;width:280px;height:280px;border-radius:50%;border:50px solid rgba(255,255,255,.03)}
+.ph-lbl{font-size:.64rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold2);margin-bottom:10px;font-weight:700}
+.ph-sec h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.7rem);color:white;font-weight:700}
+.ph-sec p{color:rgba(255,255,255,.6);font-size:.92rem;max-width:500px;line-height:1.7;margin-top:10px}
+.bc{display:flex;gap:8px;align-items:center;margin-top:14px}
+.bc span{font-size:.74rem;color:rgba(255,255,255,.35)}
+.bc a{font-size:.74rem;color:var(--gold2);cursor:pointer;text-decoration:none}
+
+/* ABOUT */
+.alay{display:grid;grid-template-columns:1fr 1.6fr;gap:48px;align-items:start}
+.yrb{background:linear-gradient(135deg,var(--navy),var(--navy2));border:2px solid var(--gold);color:white;padding:24px 20px;border-radius:10px;text-align:center;margin-bottom:16px}
+.yr-n{font-family:'Playfair Display',serif;font-size:4rem;font-weight:800;color:var(--gold2);line-height:1}
+.yr-l{font-size:.66rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.65);margin-top:6px}
+.ibox{background:white;border-radius:10px;padding:18px;box-shadow:0 2px 14px rgba(27,44,107,.09)}
+.ir{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;font-size:.85rem}
+.ir:last-child{border-bottom:none}
+.il{color:var(--grey)}.iv{font-weight:700;color:var(--navy)}
+.ab h2{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--navy);margin-bottom:14px}
+.ab h2 em{color:var(--gold);font-style:normal}
+.ab p{color:#555;line-height:1.85;margin-bottom:12px;font-size:.92rem}
+.tlw h3{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--navy);margin:28px 0 14px}
+.tl{position:relative;padding-left:22px}
+.tl::before{content:'';position:absolute;left:4px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--navy),var(--gold))}
+.tli{position:relative;margin-bottom:16px}
+.tld{position:absolute;left:-20px;top:3px;width:9px;height:9px;border-radius:50%;background:var(--navy);border:2px solid white;box-shadow:0 0 0 2px var(--gold)}
+.tly{font-size:.68rem;font-weight:700;color:var(--gold);letter-spacing:1px}
+.tlt{font-size:.85rem;color:#555;line-height:1.55;margin-top:2px}
+
+/* COMMITTEE */
+.mcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.mc{background:white;border-radius:10px;overflow:hidden;box-shadow:0 2px 14px rgba(27,44,107,.09);text-align:center;transition:all .3s}
+.mc:hover{transform:translateY(-4px)}
+.mav{width:100%;aspect-ratio:1;background:linear-gradient(135deg,var(--navy),#1E3A8A);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:700;color:var(--gold2)}
+.mi{padding:14px 10px}
+.mn{font-family:'Playfair Display',serif;font-size:.94rem;font-weight:700;color:var(--navy)}
+.mr{font-size:.66rem;color:var(--gold);font-weight:700;text-transform:uppercase;margin-top:4px}
+.ms{font-size:.72rem;color:var(--grey);margin-top:3px}
+
+/* PREV COMMITTEES */
+.prevb{margin-bottom:40px}
+.prevh{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--gold)}
+.prevy{font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:800;color:var(--navy)}
+.prevl{font-size:.7rem;color:var(--grey);text-transform:uppercase;letter-spacing:1px}
+.prevg{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.pm{background:white;border-radius:8px;padding:13px;box-shadow:0 1px 8px rgba(0,0,0,.06);text-align:center}
+.pmi{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:.9rem;margin:0 auto 7px}
+.pmn{font-size:.8rem;font-weight:700;color:var(--navy)}.pmr{font-size:.67rem;color:var(--grey);margin-top:2px}
+
+/* GALLERY */
+.gfil{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.gfb{padding:6px 16px;border-radius:30px;border:1.5px solid var(--bdr);font-size:.72rem;cursor:pointer;background:white;color:var(--navy);font-weight:700;text-transform:uppercase;font-family:'Source Sans 3',sans-serif;transition:all .2s}
+.gfb.active,.gfb:hover{background:var(--navy);color:white;border-color:var(--navy)}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gi{border-radius:8px;overflow:hidden;cursor:pointer;aspect-ratio:4/3;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.12);transition:all .3s}
+.gi:hover{transform:scale(1.025)}
+.gii{font-size:2.2rem;margin-bottom:8px;opacity:.75}
+.gic{color:rgba(255,255,255,.65);font-size:.74rem;text-align:center;padding:0 10px}
+.git{position:absolute;top:9px;right:9px;background:rgba(27,44,107,.8);color:var(--gold2);font-size:.62rem;padding:3px 7px;border-radius:3px;font-weight:700}
+
+/* NEWS */
+.nl{display:grid;grid-template-columns:1.6fr 1fr;gap:32px}
+.nlist{display:flex;flex-direction:column;gap:14px}
+.nc{background:white;border-radius:10px;padding:18px;box-shadow:0 2px 14px rgba(27,44,107,.08);display:flex;gap:14px}
+.nd{background:linear-gradient(135deg,var(--navy),#1E3A8A);color:white;padding:8px 10px;border-radius:6px;text-align:center;min-width:48px;height:fit-content;flex-shrink:0}
+.ndd{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:800;line-height:1}
+.ndm{font-size:.58rem;text-transform:uppercase;opacity:.8}
+.nb h4{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--navy);margin-bottom:5px}
+.nb p{font-size:.82rem;color:var(--grey);line-height:1.6}
+.nt{display:inline-block;font-size:.62rem;padding:3px 8px;border-radius:3px;margin-top:6px;font-weight:700;text-transform:uppercase}
+.nt-ev{background:rgba(27,44,107,.1);color:var(--navy)}.nt-so{background:rgba(200,150,30,.14);color:#7a5800}.nt-nw{background:#ebebeb;color:var(--grey)}
+.sb{background:white;border-radius:10px;padding:18px;box-shadow:0 2px 14px rgba(27,44,107,.08);margin-bottom:16px}
+.sbh{font-family:'Playfair Display',serif;font-size:.98rem;color:var(--navy);margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--gold)}
+.er{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid #f0f0f0;align-items:flex-start}
+.er:last-child{border-bottom:none}
+.edot{width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:4px;flex-shrink:0}
+.et{font-size:.8rem;color:var(--navy);font-weight:600}.edt{font-size:.68rem;color:var(--grey);margin-top:2px}
+
+/* CONTACT */
+.cl{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.ci h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--navy);margin-bottom:18px}
+.cb{display:flex;gap:12px;margin-bottom:18px;align-items:flex-start}
+.cic{width:38px;height:38px;border-radius:7px;flex-shrink:0;background:linear-gradient(135deg,var(--navy),#1E3A8A);display:flex;align-items:center;justify-content:center;font-size:1rem}
+.cid h4{font-weight:700;color:var(--navy);font-size:.86rem;margin-bottom:2px}
+.cid p{color:var(--grey);font-size:.82rem;line-height:1.6}
+.cf{background:white;border-radius:12px;padding:26px;box-shadow:0 4px 22px rgba(27,44,107,.1)}
+.cfh{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--navy);margin-bottom:18px}
+.fg{margin-bottom:12px}
+.fg label{display:block;font-size:.68rem;font-weight:700;text-transform:uppercase;color:var(--grey);margin-bottom:4px}
+.fg input,.fg textarea,.fg select{width:100%;padding:9px 11px;border:1.5px solid var(--bdr);border-radius:6px;font-family:'Source Sans 3',sans-serif;font-size:.87rem;color:var(--navy);background:#f8f9fb}
+.fg input:focus,.fg textarea:focus,.fg select:focus{outline:none;border-color:var(--navy);background:white}
+.fg textarea{height:88px;resize:vertical}
+.bsub{width:100%;background:linear-gradient(135deg,var(--navy),#1E3A8A);color:white;border:none;padding:12px;border-radius:6px;font-size:.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;font-family:'Source Sans 3',sans-serif;transition:all .25s}
+.bsub:hover{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--navy2)}
+
+.note{background:#FFFBEA;border:1px solid #D4B860;border-radius:8px;padding:14px 16px;margin-top:22px;font-size:.84rem;color:#6B4E00}
+
+/* FOOTER */
+footer{background:var(--navy2);color:white;padding:48px 7% 20px}
+.fg3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:36px;margin-bottom:36px}
+.fb2 h3{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:6px}
+.fb2 h3 em{color:var(--gold2);font-style:normal}
+.fb2 p{color:rgba(255,255,255,.4);font-size:.82rem;line-height:1.7;margin-top:7px}
+.flogo{display:inline-flex;background:white;border-radius:5px;padding:5px 10px;margin-bottom:11px;align-items:center;gap:6px}
+.fly{font-family:'Playfair Display',serif;font-weight:800;font-size:1rem;color:var(--navy)}
+.flb{background:var(--navy);padding:2px 6px;border-radius:2px}
+.fls{color:var(--gold2);font-size:.44rem;font-weight:700;letter-spacing:1.5px}
+.fc2 h4{font-size:.63rem;text-transform:uppercase;letter-spacing:2px;color:var(--gold2);margin-bottom:12px}
+.fc2 a{display:block;color:rgba(255,255,255,.4);font-size:.82rem;margin-bottom:7px;cursor:pointer;text-decoration:none;transition:color .2s}
+.fc2 a:hover{color:var(--gold2)}
+.fbot{border-top:1px solid rgba(255,255,255,.07);padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.fbot p{color:rgba(255,255,255,.27);font-size:.73rem}
+.fest{color:var(--gold2);font-size:.73rem;font-weight:700}
+
+@media(max-width:900px){.alay,.nl,.cl,.wg{grid-template-columns:1fr}.fg3{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.links{display:none;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:var(--navy2);padding:10px 0}.links.open{display:flex}.burger{display:flex}.pillars,.fg3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <div class="logo"><div class="logo-iya">IYA</div><div class="logo-bar"><span class="logo-yr">1974 - 2024</span></div></div>
+    <div><div class="brand-name">Indian Youth Association</div><div class="brand-sub">Calicut - Est. 1974</div></div>
+  </div>
+  <div class="links" id="links">
+    <a class="active" onclick="go('home',this)">Home</a>
+    <a onclick="go('about',this)">About</a>
+    <a onclick="go('committee',this)">Committee</a>
+    <a onclick="go('prev',this)">Past Committees</a>
+    <a onclick="go('gallery',this)">Gallery</a>
+    <a onclick="go('news',this)">News &amp; Events</a>
+    <a onclick="go('contact',this)">Contact</a>
+  </div>
+  <div class="burger" onclick="document.getElementById('links').classList.toggle('open')"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="dots"></div>
+    <div class="hero-inner">
+      <div class="hero-logobox">
+        <div class="hlb-row">
+          <div class="hlb-circle">&#127760;</div>
+          <div><div class="hlb-cel">Celebrating<br>Prestigious</div><span class="hlb-50">50</span><span class="hlb-yr"> Years</span></div>
+        </div>
+        <div class="hlb-bar"><span>1974 &ndash; 2024</span></div>
+      </div>
+      <div class="badge">Kozhikode &middot; Kerala &middot; India</div>
+      <h1>Indian <em>Youth</em><br>Association</h1>
+      <div class="hero-sub">Calicut &middot; Kerala &middot; India</div>
+      <div class="hero-tag">"Celebrating 50 Prestigious Years of Arts, Culture &amp; Community"</div>
+      <div class="stats">
+        <div class="stat"><div class="sn">50+</div><div class="sl">Years of Service</div></div>
+        <div class="stat"><div class="sn">500+</div><div class="sl">Member Families</div></div>
+        <div class="stat"><div class="sn">1974</div><div class="sl">Year Founded</div></div>
+        <div class="stat"><div class="sn">100s</div><div class="sl">Events Hosted</div></div>
+      </div>
+      <div class="btns">
+        <button class="bp" onclick="go('about',null)">Our Story</button>
+        <button class="bo" onclick="go('contact',null)">Join IYA</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec s-navy">
+    <div class="wg">
+      <div>
+        <div class="lbl lbl-lt">Welcome</div>
+        <div class="ttl ttl-lt">Five Decades of <em>Community &amp; Culture</em></div>
+        <p class="wg">For over 50 years, IYA has been the beating heart of Calicut's cultural landscape, growing from a small gathering into a vibrant community of 500+ families united by arts, culture and social service.</p>
+        <p class="wg" style="margin-top:10px">We are proud custodians of Kerala's rich heritage, carrying its torch from generation to generation.</p>
+      </div>
+      <div class="pillars">
+        <div class="pill"><div class="pi">&#127917;</div><div><div class="ph">Arts</div><div class="pb">Theatre, Music, Dance &amp; Literature</div></div></div>
+        <div class="pill"><div class="pi">&#127963;</div><div><div class="ph">Culture</div><div class="pb">Preserving Kerala's Rich Heritage</div></div></div>
+        <div class="pill"><div class="pi">&#129309;</div><div><div class="ph">Social</div><div class="pb">Community Welfare &amp; Outreach</div></div></div>
+        <div class="pill"><div class="pi">&#127807;</div><div><div class="ph">Youth</div><div class="pb">Empowering Future Generations</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec s-grey">
+    <div class="ctr" style="margin-bottom:44px"><div class="lbl">What We Do</div><div class="ttl">Core <em>Activities</em></div><div class="div"></div></div>
+    <div class="cards">
+      <div class="card"><div class="cbar"></div><div class="cbody"><div class="cico">&#127912;</div><h3>Arts &amp; Performances</h3><p>Annual theatre, classical music evenings, dance festivals and art exhibitions celebrating Kerala's timeless traditions.</p></div></div>
+      <div class="card"><div class="cbar"></div><div class="cbody"><div class="cico">&#128218;</div><h3>Literary Forums</h3><p>Book discussions, poetry recitals and workshops nurturing love for Malayalam language and South Asian literature.</p></div></div>
+      <div class="card"><div class="cbar"></div><div class="cbody"><div class="cico">&#127941;</div><h3>Sports &amp; Recreation</h3><p>Annual sports meets, cricket tournaments and fitness campaigns for healthy living in our community.</p></div></div>
+      <div class="card"><div class="cbar"></div><div class="cbody"><div class="cico">&#127807;</div><h3>Social Welfare</h3><p>Blood donation camps, education support for underprivileged children and community outreach across Calicut.</p></div></div>
+      <div class="card"><div class="cbar"></div><div class="cbody"><div class="cico">&#127881;</div><h3>Festivals &amp; Celebrations</h3><p>Onam, Eid, Christmas and New Year gatherings bringing 500+ families together in joy and brotherhood.</p></div></div>
+      <div class="card"><div class="cbar"></div><div class="cbody"><div class="cico">&#127891;</div><h3>Youth Leadership</h3><p>Mentorship, career guidance and skill-building workshops for the next generation of IYA leaders.</p></div></div>
+    </div>
+  </div>
+
+  <div class="sec s-navy" style="text-align:center;padding-top:52px;padding-bottom:52px">
+    <div class="lbl lbl-lt">Be Part of Something Timeless</div>
+    <div class="ttl ttl-lt" style="font-size:2rem;margin:10px 0 0">Join the <em>IYA Family</em></div>
+    <p style="color:rgba(255,255,255,.52);max-width:460px;margin:12px auto 26px;line-height:1.7;font-size:.92rem">Over 500 families call IYA their second home. Together we celebrate, grow and serve.</p>
+    <button class="bp" onclick="go('contact',null)">Become a Member</button>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="page">
+  <div class="ph-sec"><div class="ph-lbl">Our Story</div><h1>About Indian Youth Association</h1><p>50 prestigious years of arts, culture and community service in the heart of Calicut, Kerala.</p><div class="bc"><a onclick="go('home',null)">Home</a><span>/</span><span>About IYA</span></div></div>
+  <div class="sec s-white">
+    <div class="alay">
+      <div>
+        <div class="yrb"><div class="yr-n">50</div><div class="yr-l">Prestigious Years 1974&ndash;2024</div></div>
+        <div class="ibox">
+          <div class="ir"><span class="il">Founded</span><span class="iv">1974</span></div>
+          <div class="ir"><span class="il">Location</span><span class="iv">Calicut, Kerala</span></div>
+          <div class="ir"><span class="il">Members</span><span class="iv">500+ Families</span></div>
+          <div class="ir"><span class="il">Focus</span><span class="iv">Arts, Culture, Social</span></div>
+          <div class="ir"><span class="il">Status</span><span class="iv">Registered NGO</span></div>
+          <div class="ir"><span class="il">Language</span><span class="iv">Malayalam / English</span></div>
+          <div class="ir"><span class="il">Golden Jubilee</span><span class="iv">2024</span></div>
+        </div>
+      </div>
+      <div class="ab">
+        <h2>A Legacy Built on <em>Passion &amp; Purpose</em></h2>
+        <p>The Indian Youth Association (IYA) was founded in 1974 by visionary young men and women in Calicut who believed culture and community are the twin pillars of a meaningful life. What started as informal gatherings soon evolved into a structured organisation dedicated to holistic development.</p>
+        <p>Over five decades, IYA has grown from a handful of enthusiastic youth into a thriving community of over 500 families, consistently at the forefront of cultural preservation, social welfare and youth empowerment across Kozhikode district.</p>
+        <p>Our activities span the full spectrum - from classical Carnatic concerts and Kathakali performances to literary seminars, sports tournaments and blood donation camps. IYA is not merely an organisation; it is a way of life.</p>
+        <p>As we celebrate our Golden Jubilee, we look ahead with the same fire that ignited our founders - to nurture the arts, strengthen our community and inspire generations to come.</p>
+        <div class="tlw">
+          <h3>Key Milestones (1974&ndash;2024)</h3>
+          <div class="tl">
+            <div class="tli"><div class="tld"></div><div class="tly">1974</div><div class="tlt">IYA founded in Calicut by visionary youth passionate about culture and community.</div></div>
+            <div class="tli"><div class="tld"></div><div class="tly">1980</div><div class="tlt">First Annual Cultural Festival - a landmark event that became a beloved city tradition.</div></div>
+            <div class="tli"><div class="tld"></div><div class="tly">1990</div><div class="tlt">Membership crossed 100 families; formal NGO registration completed.</div></div>
+            <div class="tli"><div class="tld"></div><div class="tly">2000</div><div class="tlt">Launch of Youth Welfare Fund supporting education for underprivileged students.</div></div>
+            <div class="tli"><div class="tld"></div><div class="tly">2010</div><div class="tlt">300+ families enrolled; IYA Community Hall inaugurated in Calicut.</div></div>
+            <div class="tli"><div class="tld"></div><div class="tly">2020</div><div class="tlt">Digital pivot during pandemic - online events kept the community connected.</div></div>
+            <div class="tli"><div class="tld"></div><div class="tly">2024</div><div class="tlt">Golden Jubilee - Celebrating 50 Prestigious Years of Arts, Culture and Social Service.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COMMITTEE -->
+<div id="committee" class="page">
+  <div class="ph-sec"><div class="ph-lbl">Leadership</div><h1>Organizing Committee</h1><p>The dedicated individuals guiding IYA's vision - Current Term 2024-25.</p><div class="bc"><a onclick="go('home',null)">Home</a><span>/</span><span>Committee</span></div></div>
+  <div class="sec s-white">
+    <div style="margin-bottom:32px"><div class="lbl">Current Term 2024&ndash;2025</div><div class="ttl">Executive <em>Committee</em></div><div class="div"></div></div>
+    <div class="mcg">
+      <div class="mc"><div class="mav">P</div><div class="mi"><div class="mn">President Name</div><div class="mr">President</div><div class="ms">Calicut, Kerala</div></div></div>
+      <div class="mc"><div class="mav">V</div><div class="mi"><div class="mn">Vice President</div><div class="mr">Vice President</div><div class="ms">Calicut, Kerala</div></div></div>
+      <div class="mc"><div class="mav">S</div><div class="mi"><div class="mn">General Secretary</div><div class="mr">Gen. Secretary</div><div class="ms">Calicut, Kerala</div></div></div>
+      <div class="mc"><div class="mav">J</div><div class="mi"><div class="mn">Joint Secretary</div><div class="mr">Joint Secretary</div><div class="ms">Calicut, Kerala</div></div></div>
+      <div class="mc"><div class="mav">T</div><div class="mi"><div class="mn">Treasurer Name</div><div class="mr">Treasurer</div><div class="ms">Calicut, Kerala</div></div></div>
+      <div class="mc"><div class="mav">C</div><div class="mi"><div class="mn">Cultural Secretary</div><div class="mr">Cultural Sec.</div><div class="ms">Calicut, Kerala</div></div></div>
+      <div class="mc"><div class="mav">S</div><div class="mi"><div class="mn">Sports Secretary</div><div class="mr">Sports Sec.</div><div class="ms">Calicut, Kerala</div></div></div>
+      <div class="mc"><div class="mav">W</div><div class="mi"><div class="mn">Welfare Secretary</div><div class="mr">Welfare Sec.</div><div class="ms">Calicut, Kerala</div></div></div>
+      <div class="mc"><div class="mav">E</div><div class="mi"><div class="mn">EC Member 1</div><div class="mr">Executive Member</div><div class="ms">Calicut, Kerala</div></div></div>
+      <div class="mc"><div class="mav">E</div><div class="mi"><div class="mn">EC Member 2</div><div class="mr">Executive Member</div><div class="ms">Calicut, Kerala</div></div></div>
+    </div>
+    <div class="note">Update needed: Please share actual names, photos and roles of your committee members.</div>
+  </div>
+</div>
+
+<!-- PREVIOUS COMMITTEES -->
+<div id="prev" class="page">
+  <div class="ph-sec"><div class="ph-lbl">History</div><h1>Previous Committees</h1><p>Honouring the leaders who shaped IYA across five remarkable decades.</p><div class="bc"><a onclick="go('home',null)">Home</a><span>/</span><span>Past Committees</span></div></div>
+  <div class="sec s-white">
+    <div class="prevb"><div class="prevh"><div class="prevy">2022&ndash;23</div><div class="prevl">Committee Term</div></div><div class="prevg"><div class="pm"><div class="pmi">A</div><div class="pmn">Name Here</div><div class="pmr">President</div></div><div class="pm"><div class="pmi">B</div><div class="pmn">Name Here</div><div class="pmr">Secretary</div></div><div class="pm"><div class="pmi">C</div><div class="pmn">Name Here</div><div class="pmr">Treasurer</div></div><div class="pm"><div class="pmi">D</div><div class="pmn">Name Here</div><div class="pmr">Vice President</div></div><div class="pm"><div class="pmi">E</div><div class="pmn">Name Here</div><div class="pmr">Cultural Sec.</div></div></div></div>
+    <div class="prevb"><div class="prevh"><div class="prevy">2020&ndash;21</div><div class="prevl">Committee Term</div></div><div class="prevg"><div class="pm"><div class="pmi">F</div><div class="pmn">Name Here</div><div class="pmr">President</div></div><div class="pm"><div class="pmi">G</div><div class="pmn">Name Here</div><div class="pmr">Secretary</div></div><div class="pm"><div class="pmi">H</div><div class="pmn">Name Here</div><div class="pmr">Treasurer</div></div><div class="pm"><div class="pmi">I</div><div class="pmn">Name Here</div><div class="pmr">Vice President</div></div></div></div>
+    <div class="prevb"><div class="prevh"><div class="prevy">2018&ndash;19</div><div class="prevl">Committee Term</div></div><div class="prevg"><div class="pm"><div class="pmi">J</div><div class="pmn">Name Here</div><div class="pmr">President</div></div><div class="pm"><div class="pmi">K</div><div class="pmn">Name Here</div><div class="pmr">Secretary</div></div><div class="pm"><div class="pmi">L</div><div class="pmn">Name Here</div><div class="pmr">Treasurer</div></div><div class="pm"><div class="pmi">M</div><div class="pmn">Name Here</div><div class="pmr">Vice President</div></div></div></div>
+    <div class="note">Update needed: Share records of all committee members from every year since 1974.</div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div id="gallery" class="page">
+  <div class="ph-sec"><div class="ph-lbl">Memories</div><h1>Photo Gallery</h1><p>Five decades of moments, milestones and cherished memories.</p><div class="bc"><a onclick="go('home',null)">Home</a><span>/</span><span>Gallery</span></div></div>
+  <div class="sec s-white">
+    <div class="gfil">
+      <button class="gfb active" onclick="fgal('all',this)">All</button>
+      <button class="gfb" onclick="fgal('cultural',this)">Cultural</button>
+      <button class="gfb" onclick="fgal('sports',this)">Sports</button>
+      <button class="gfb" onclick="fgal('social',this)">Social Service</button>
+      <button class="gfb" onclick="fgal('festival',this)">Festivals</button>
+      <button class="gfb" onclick="fgal('jubilee',this)">Golden Jubilee</button>
+    </div>
+    <div class="gg" id="gg">
+      <div class="gi" data-cat="cultural" style="background:linear-gradient(135deg,#1B2C6B,#1E3A8A)"><div class="gii">&#127917;</div><div class="gic">Annual Cultural Programme</div><div class="git">2024</div></div>
+      <div class="gi" data-cat="festival" style="background:linear-gradient(135deg,#1A4A1A,#2E7D32)"><div class="gii">&#127806;</div><div class="gic">Onam Celebration 2024</div><div class="git">2024</div></div>
+      <div class="gi" data-cat="jubilee" style="background:linear-gradient(135deg,#0E1A44,#8B6A10)"><div class="gii">&#127775;</div><div class="gic">Golden Jubilee Gala 2024</div><div class="git">2024</div></div>
+      <div class="gi" data-cat="sports" style="background:linear-gradient(135deg,#3A1A1A,#7A3A3A)"><div class="gii">&#127942;</div><div class="gic">Sports Meet 2023</div><div class="git">2023</div></div>
+      <div class="gi" data-cat="cultural" style="background:linear-gradient(135deg,#1A2A4A,#1A4A6B)"><div class="gii">&#127925;</div><div class="gic">Classical Music Evening</div><div class="git">2023</div></div>
+      <div class="gi" data-cat="social" style="background:linear-gradient(135deg,#3A1A4A,#5A2580)"><div class="gii">&#10084;</div><div class="gic">Blood Donation Camp</div><div class="git">2023</div></div>
+      <div class="gi" data-cat="cultural" style="background:linear-gradient(135deg,#3A2A1A,#7A5A25)"><div class="gii">&#128214;</div><div class="gic">Literary Forum Session</div><div class="git">2022</div></div>
+      <div class="gi" data-cat="festival" style="background:linear-gradient(135deg,#1A3A4A,#1A5A6B)"><div class="gii">&#127881;</div><div class="gic">New Year Celebration</div><div class="git">2022</div></div>
+      <div class="gi" data-cat="social" style="background:linear-gradient(135deg,#2A3A1A,#4A6B2A)"><div class="gii">&#127807;</div><div class="gic">Community Clean-up Drive</div><div class="git">2022</div></div>
+    </div>
+    <div class="note">Upload your photos: Share event photos and we will add them to the gallery, organised by year and category.</div>
+  </div>
+</div>
+
+<!-- NEWS -->
+<div id="news" class="page">
+  <div class="ph-sec"><div class="ph-lbl">Latest Updates</div><h1>News &amp; Events</h1><p>Stay updated with IYA activities, announcements and upcoming programmes.</p><div class="bc"><a onclick="go('home',null)">Home</a><span>/</span><span>News &amp; Events</span></div></div>
+  <div class="sec s-grey">
+    <div class="nl">
+      <div class="nlist">
+        <div class="nc"><div class="nd"><div class="ndd">15</div><div class="ndm">Mar</div></div><div class="nb"><h4>Annual Cultural Evening 2025 - Registrations Open</h4><p>IYA's flagship cultural evening returns with classical dance, music and theatrical presentations. All families warmly invited.</p><span class="nt nt-ev">Upcoming Event</span></div></div>
+        <div class="nc"><div class="nd"><div class="ndd">01</div><div class="ndm">Mar</div></div><div class="nb"><h4>New Committee for 2025-26 Elected at AGM</h4><p>IYA's Annual General Meeting elected the new organizing committee. Congratulations to all newly elected members.</p><span class="nt nt-nw">Announcement</span></div></div>
+        <div class="nc"><div class="nd"><div class="ndd">14</div><div class="ndm">Feb</div></div><div class="nb"><h4>Blood Donation Camp - 220 Units Collected</h4><p>A tremendous success with 220+ units collected in partnership with Kozhikode Government Medical College.</p><span class="nt nt-so">Social Service</span></div></div>
+        <div class="nc"><div class="nd"><div class="ndd">12</div><div class="ndm">Jan</div></div><div class="nb"><h4>Golden Jubilee Gala - A Night to Remember</h4><p>IYA's 50th anniversary celebrated with a grand evening attended by 800+ members and distinguished guests from Kerala.</p><span class="nt nt-nw">Milestone</span></div></div>
+      </div>
+      <div>
+        <div class="sb"><div class="sbh">Upcoming Events</div><div class="er"><div class="edot"></div><div><div class="et">Annual Cultural Evening</div><div class="edt">15 March 2025 - 6:00 PM</div></div></div><div class="er"><div class="edot"></div><div><div class="et">Sports Day 2025</div><div class="edt">April 2025 - TBC</div></div></div><div class="er"><div class="edot"></div><div><div class="et">Literary Forum - Session 4</div><div class="edt">April 2025 - TBC</div></div></div><div class="er"><div class="edot"></div><div><div class="et">Onam Family Gathering</div><div class="edt">September 2025 - TBC</div></div></div></div>
+        <div class="sb"><div class="sbh">2024 in Numbers</div><div class="ir"><span class="il">Events Conducted</span><span class="iv">12</span></div><div class="ir"><span class="il">Members Participated</span><span class="iv">450+</span></div><div class="ir"><span class="il">Social Programmes</span><span class="iv">5</span></div><div class="ir"><span class="il">Member Families</span><span class="iv">500+</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="page">
+  <div class="ph-sec"><div class="ph-lbl">Get In Touch</div><h1>Contact Us</h1><p>We would love to hear from you - whether you want to join, collaborate or just say hello.</p><div class="bc"><a onclick="go('home',null)">Home</a><span>/</span><span>Contact</span></div></div>
+  <div class="sec s-grey">
+    <div class="cl">
+      <div class="ci">
+        <h3>Reach Out to IYA</h3>
+        <div class="cb"><div class="cic">&#128205;</div><div class="cid"><h4>Address</h4><p>Indian Youth Association<br>Calicut (Kozhikode), Kerala<br>India - 673 001</p></div></div>
+        <div class="cb"><div class="cic">&#128222;</div><div class="cid"><h4>Phone</h4><p>+91 XXXXX XXXXX<br>+91 XXXXX XXXXX</p></div></div>
+        <div class="cb"><div class="cic">&#128231;</div><div class="cid"><h4>Email</h4><p>info@iyacalicut.org<br>secretary@iyacalicut.org</p></div></div>
+        <div class="cb"><div class="cic">&#128336;</div><div class="cid"><h4>Office Hours</h4><p>Monday - Saturday<br>9:00 AM - 6:00 PM IST</p></div></div>
+      </div>
+      <div class="cf">
+        <div class="cfh">Send Us a Message</div>
+        <div class="fg"><label>Your Name</label><input type="text" placeholder="Enter your full name"/></div>
+        <div class="fg"><label>Email</label><input type="email" placeholder="your@email.com"/></div>
+        <div class="fg"><label>Phone</label><input type="tel" placeholder="+91 XXXXX XXXXX"/></div>
+        <div class="fg"><label>Subject</label><select><option>General Enquiry</option><option>Membership Application</option><option>Event Information</option><option>Collaboration</option><option>Other</option></select></div>
+        <div class="fg"><label>Message</label><textarea placeholder="Write your message here..."></textarea></div>
+        <button class="bsub" onclick="alert('Thank you! We will get back to you soon.')">Send Message</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="fg3">
+    <div class="fb2"><div class="flogo"><span class="fly">IYA</span><div class="flb"><span class="fls">1974-2024</span></div></div><h3><em>Indian Youth</em> Association</h3><p>50 prestigious years of uniting hearts through arts, culture and social service in Kozhikode, Kerala.</p></div>
+    <div class="fc2"><h4>Quick Links</h4><a onclick="go('home',null)">Home</a><a onclick="go('about',null)">About IYA</a><a onclick="go('committee',null)">Committee</a><a onclick="go('prev',null)">Past Committees</a><a onclick="go('gallery',null)">Gallery</a><a onclick="go('news',null)">News &amp; Events</a><a onclick="go('contact',null)">Contact</a></div>
+    <div class="fc2"><h4>Connect</h4><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">WhatsApp Group</a></div>
+  </div>
+  <div class="fbot"><p>2025 Indian Youth Association, Calicut. All rights reserved.</p><div class="fest">Est. 1974 - 50 Prestigious Years</div></div>
+</footer>
+
+<script>
+function go(id,el){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.links a').forEach(a=>a.classList.remove('active'));
+  if(el)el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('links').classList.remove('open');
+}
+function fgal(cat,btn){
+  document.querySelectorAll('.gfb').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.gi').forEach(i=>{i.style.display=(cat==='all'||i.dataset.cat===cat)?'flex':'none';});
+}
+</script>
+</body>
+</html>
